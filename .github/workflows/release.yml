@@ -1,0 +1,33 @@
+# 手動起動のみ。未リリースの changeset があればリリース PR を作り、無ければ npm に publish する。
+# 認証は npm の Trusted Publishing (OIDC) を使う。初回の手動公開と設定手順は CONTRIBUTING.md を参照。
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # Trusted Publishing には npm 11.5.1 以上が必要。Node 22 に同梱の npm 10 では publish できない
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run prepublishOnly
+      # attw は内部で npm pack を呼ぶため、publish の dry-run 環境変数が伝播する prepublishOnly には含めない
+      - run: npm run check:package
+      - run: npm run check:size
+      - name: Create release PR or publish
+        # @changesets/cli v3 には action v2 が必要（v1 は CLI v2 用）
+        uses: changesets/action@v2
+        with:
+          version-script: npm run version
+          publish-script: npm run release

@@ -1,0 +1,7 @@
+[
+  { "name": "core (esm)", "path": "dist/index.mjs", "limit": "3 kB" },
+  { "name": "web (esm)", "path": "dist/web.mjs", "limit": "4 kB" },
+  { "name": "node (esm)", "path": "dist/node.mjs", "limit": "4 kB" },
+  { "name": "browser (esm)", "path": "dist/browser.mjs", "limit": "3.5 kB" },
+  { "name": "universal (esm)", "path": "dist/universal.mjs", "limit": "5 kB" }
+]

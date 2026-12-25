@@ -1,0 +1,13 @@
+{
+  "entryPoints": [
+    "src/index.ts",
+    "src/web/index.ts",
+    "src/node/index.ts",
+    "src/browser/index.ts",
+    "src/universal/index.ts"
+  ],
+  "out": "docs/api",
+  "readme": "README.md",
+  "excludePrivate": true,
+  "excludeInternal": true
+}
