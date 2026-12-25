@@ -1,6 +1,6 @@
 {
   "name": "cookiesmith",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Zero-dependency, framework-agnostic cookie utilities for Node.js, Web standard Request/Response/Headers, and browsers",
   "license": "Apache-2.0",
   "repository": {
